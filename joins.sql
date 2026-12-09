@@ -28,5 +28,16 @@ ORDER BY ProductName;
 -- 5. List the order id, ship name, ship address, and shipping company name of every
 -- order that shipped to Germany. 
 -- (shipvia)
+SELECT OrderID, ShipName, ShipAddress, ShipCountry, shippers.CompanyName
+FROM Orders
+JOIN Shippers
+    ON Orders.ShipVia = Shippers.ShipperID
+WHERE ShipCountry = "Germany";
+
 -- 6. List the order id, order date, ship name, ship address of all orders that ordered
 -- "Sasquatch Ale"
+SELECT OrderID, OrderDate, ShipName, ShipAddress
+FROM Orders
+JOIN products
+    ON Orders.ShipVia = Shippers.ShipperID
+WHERE ShipCountry = "Sasquatch Ale";
